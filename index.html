@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>打天九</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23c4843a'/%3E%3Crect x='4' y='2' width='8' height='12' rx='1.6' fill='%23fff6ea'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-zwOt6XyR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-x7ttcl-H.css">
+  </head>
+  <body>
+    <div class="shell" id="app" data-screen="home" data-hall="lobby">
+      <header class="topbar" id="topbar" hidden>
+        <div class="brand">
+          <h1>打天九</h1>
+          <p id="banner" class="banner" data-testid="banner">正在摆牌</p>
+        </div>
+        <div class="status">
+          <p id="meta" class="meta">牌面预览</p>
+          <div id="scores" class="scores"></div>
+          <p id="trick" class="trick" data-testid="trick"></p>
+          <p id="combo" class="combo" hidden></p>
+          <div id="turn-meter" class="meter" hidden>
+            <span id="turn-fill"></span>
+            <em id="turn-label">24s</em>
+          </div>
+        </div>
+        <div class="tools">
+          <button id="table-rules" class="btn btn-ghost btn-mini" type="button">规则</button>
+          <button id="table-settings" class="btn btn-ghost btn-mini" type="button">设置</button>
+          <button id="log-toggle" class="btn btn-ghost btn-mini" type="button">记录</button>
+          <button id="leave" class="btn btn-ghost btn-mini" type="button">退出</button>
+          <button id="solo" class="btn btn-hero" type="button" data-testid="solo">单机开局</button>
+          <fieldset class="seg">
+            <legend>电脑</legend>
+            <label><input type="radio" name="diff" value="easy" data-testid="diff-easy" />简单</label>
+            <label><input type="radio" name="diff" value="normal" data-testid="diff-normal" checked />普通</label>
+            <label><input type="radio" name="diff" value="hard" data-testid="diff-hard" />困难</label>
+          </fieldset>
+          <button id="toggle-online" class="btn btn-ghost btn-mini" type="button" data-testid="toggle-online">联机</button>
+        </div>
+      </header>
+      <button id="topbar-handle" class="topbar-handle" type="button" hidden aria-expanded="false" aria-controls="topbar">▾</button>
+      <div id="topbar-hot" class="topbar-hot" hidden></div>
+
+      <div class="board">
+        <div class="stage" id="stage">
+          <div class="teahouse" aria-hidden="true"></div>
+          <div class="carpet-mask" aria-hidden="true"></div>
+          <canvas id="table" data-testid="table" aria-label="3D 牌桌"></canvas>
+
+          <div class="chibi chibi-north" aria-hidden="true">
+            <img src="./niuma/chibi-girl.png" alt="" />
+          </div>
+          <div class="chibi chibi-west" aria-hidden="true">
+            <img class="bench" src="./niuma/chair.png" alt="" />
+            <img src="./niuma/chibi-girl.png" alt="" />
+          </div>
+          <div class="chibi chibi-east" aria-hidden="true">
+            <img class="bench" src="./niuma/chair.png" alt="" />
+            <img src="./niuma/chibi-boy.png" alt="" />
+          </div>
+          <div class="chibi chibi-south" aria-hidden="true">
+            <img src="./niuma/chibi-boy.png" alt="" />
+          </div>
+
+          <div class="room-hud" id="room-hud">
+            <div class="hud-left">
+              <p id="room-label" class="room-label">练习房</p>
+              <div class="flip-row">
+                <div class="flip flip-gold"><span>倍率</span><b id="flip-base">免费</b></div>
+                <div class="flip flip-blue"><span>墩数</span><b id="flip-trick">0</b></div>
+              </div>
+              <button id="free-chat" class="chat-bubble" type="button">自由聊天</button>
+            </div>
+            <div class="hud-right">
+              <button id="btn-counter" class="gold-icon" type="button" title="记牌">
+                <img src="./niuma/btn-counter.png" alt="" /><span>记牌</span>
+              </button>
+              <button id="btn-trustee" class="gold-icon" type="button" title="托管">
+                <img src="./niuma/btn-auto.png" alt="" /><span>托管</span>
+              </button>
+              <button id="btn-skin" class="gold-icon" type="button" title="换肤">
+                <img src="./niuma/btn-skin.png" alt="" /><span>换肤</span>
+              </button>
+              <button id="btn-setting" class="gold-icon" type="button" title="设置">
+                <img src="./niuma/btn-setting.png" alt="" /><span>设置</span>
+              </button>
+              <time id="room-clock" class="room-clock">00:00</time>
+            </div>
+            <p id="trustee-banner" class="trustee-banner" hidden>托管中 · 点击取消</p>
+            <div id="counter-pop" class="counter-pop" hidden></div>
+            <div id="skin-pop" class="skin-pop" hidden></div>
+          </div>
+
+          <p id="dice" class="dice" hidden></p>
+          <article class="seat" id="seat-across" data-rel="across" data-testid="seat-across"></article>
+          <article class="seat" id="seat-left" data-rel="left" data-testid="seat-left"></article>
+          <article class="seat" id="seat-right" data-rel="right" data-testid="seat-right"></article>
+          <article class="seat" id="seat-self" data-rel="self" data-testid="seat-self"></article>
+          <p id="emote-bubble" class="emote" hidden></p>
+          <p id="error" class="toast" data-testid="error"></p>
+          <aside id="log-drawer" class="drawer" hidden>
+            <h3>本局出牌</h3>
+            <ul id="log-list"></ul>
+          </aside>
+
+          <div class="dock">
+            <p id="hand" class="hand" data-testid="hand"></p>
+            <div class="buttons">
+              <button id="emote-toggle" class="btn btn-ghost" type="button">表情</button>
+              <button id="discard" class="play-btn play-dark" type="button" data-testid="discard" disabled>暗垫</button>
+              <button id="hint" class="play-btn" type="button" data-testid="hint">提示</button>
+              <button id="play" class="play-btn" type="button" data-testid="play" disabled>出牌</button>
+            </div>
+            <div id="emote-pop" class="emote-pop" hidden></div>
+          </div>
+
+          <footer class="wood-bar" id="wood-bar">
+            <button id="bar-back" class="wood-btn" type="button"><img src="./niuma/btn-back.png" alt="" /><span>返回大厅</span></button>
+            <button id="bar-desk" class="wood-btn" type="button"><img src="./niuma/btn-desk.png" alt="" /><span>看桌面</span></button>
+            <button id="bar-chat" class="wood-btn" type="button"><img src="./niuma/btn-chat2.png" alt="" /><span>聊天</span></button>
+            <button id="bar-rules" class="wood-btn" type="button"><span class="wood-glyph">牌</span><span>牌型速查</span></button>
+            <button id="bar-sort" class="wood-btn" type="button"><span class="wood-glyph">理</span><span id="sort-label">理牌</span></button>
+            <button id="bar-undo" class="wood-btn" type="button"><img src="./niuma/btn-undo.png" alt="" /><span>撤销选牌</span></button>
+            <button id="own-card" class="own-card" type="button">
+              <span class="own-face">
+                <img class="own-head" src="./niuma/head-boy.png" alt="" />
+                <img class="own-frame" src="./niuma/head-frame.png" alt="" />
+              </span>
+              <span>
+                <strong id="own-name">你</strong>
+                <em id="own-gold">56724</em>
+              </span>
+            </button>
+          </footer>
+
+          <div id="result" class="result" hidden>
+            <div class="result-card">
+              <div class="result-body">
+              <p class="result-kicker">小局结算</p>
+              <h2 id="result-title">结算</h2>
+              <p id="series-note" class="score-note"></p>
+              <ul id="result-scores"></ul>
+              <p class="score-note">三门比牌，八墩计分。拔蛋 +15 / -5。4 墩保底。末墩赢家 1 到 7 墩得 5 到 11 分。本局得分 = 基础分 × 倍率。</p>
+              <ul id="round-rows" class="standings"></ul>
+              </div>
+              <div class="result-actions">
+                <button id="rematch" class="btn btn-hot" type="button" data-testid="rematch" disabled>再来一局</button>
+                <button id="next-round" class="btn btn-mint" type="button">下一局</button>
+                <button id="show-final" class="btn btn-cool" type="button">本场排名</button>
+                <button id="result-home" class="btn btn-ghost" type="button">返回大厅</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="home" class="cover hall" data-testid="home">
+        <div class="hall-top">
+          <button id="open-profile" class="hall-user" type="button">
+            <span class="hall-face">
+              <img src="./niuma/hall-frame.png" alt="" />
+              <b id="profile-face" class="face big">桃</b>
+            </span>
+            <span>
+              <strong id="profile-name">你</strong>
+              <em id="profile-id">TJ000000</em>
+              <i id="profile-stats">还没有战绩</i>
+            </span>
+          </button>
+          <button id="hall-vip" class="hall-vip" type="button">
+            <img src="./niuma/hall-vip.png" alt="" />
+            <span>V1</span>
+          </button>
+          <button id="hall-gold" class="hall-pill" type="button">
+            <i class="coin"></i>
+            <b id="hall-gold-num">56724</b>
+            <img src="./niuma/hall-plus.png" alt="" />
+          </button>
+          <button id="hall-diamond" class="hall-pill hall-pill-blue" type="button">
+            <i class="gem"></i>
+            <b id="hall-diamond-num">692</b>
+            <img src="./niuma/hall-plus.png" alt="" />
+          </button>
+        </div>
+        <div class="hall-marquee">
+          <img src="./niuma/hall-horn.png" alt="" />
+          <p>欢迎来到经典打天九。三门比牌，八墩计分。暗垫只记张数。</p>
+        </div>
+        <div class="hall-body">
+          <aside class="welcome-card">
+            <button class="welcome-close" type="button" id="welcome-close" aria-label="关闭">×</button>
+            <div class="welcome-art">天九</div>
+            <div class="welcome-qr" aria-hidden="true"><span>天</span><span>九</span></div>
+            <p>欢迎您的光临</p>
+            <small>点击右侧徽章进入场次</small>
+          </aside>
+          <button id="hall-game" class="game-badge" type="button">
+            <span class="phoenix" aria-hidden="true"></span>
+            <strong>经典打天九</strong>
+          </button>
+        </div>
+        <div class="hall-dock">
+          <button id="hall-expand" class="dock-caret" type="button" aria-label="展开">⌃</button>
+            <button id="hall-bank" class="dock-item" type="button">
+            <img src="./niuma/hall-bank.png" alt="银行" />
+          </button>
+          <button id="hall-mail" class="dock-item" type="button">
+            <img src="./niuma/hall-mail.png" alt="邮件" />
+            <i id="mail-dot" class="mail-dot" hidden></i>
+          </button>
+          <button id="home-rules" class="dock-item" type="button"><span class="dock-text">规则</span></button>
+            <button id="home-settings" class="dock-item" type="button">
+            <img src="./niuma/hall-setting.png" alt="设置" />
+          </button>
+          <button id="home-history" class="dock-item" type="button"><span class="dock-text">战绩</span></button>
+          <button id="hall-checkin" class="dock-item" type="button"><span class="dock-text">签到</span></button>
+          <button id="hall-shop" class="shop-btn" type="button">
+            <span class="shop-cart" aria-hidden="true"></span>
+            <b>商城</b>
+            <em>SHOP</em>
+          </button>
+        </div>
+        <div class="home-actions" hidden>
+          <button id="quick" type="button" data-testid="quick-match">快速开始</button>
+          <button id="create" type="button" data-testid="create-room">创建房间</button>
+          <button id="open-join" type="button">加入房间</button>
+        </div>
+      </section>
+
+      <section id="venue" class="cover venue" hidden>
+        <div class="venue-panel">
+          <p class="venue-title">经典打天九</p>
+          <div class="venue-row" id="venue-row"></div>
+        </div>
+        <div class="venue-foot">
+          <button id="venue-back" class="venue-amber" type="button">
+            <img src="./niuma/venue-back.png" alt="返回" />
+          </button>
+          <button id="venue-more" class="venue-amber" type="button">
+            <img src="./niuma/venue-more.png" alt="更多" />
+          </button>
+        </div>
+        <button id="home-solo" class="sr-only" type="button">练习场</button>
+      </section>
+
+      <section id="friend-panel" class="cover friend-panel" hidden>
+        <div class="friend-card">
+          <h2>朋友场</h2>
+          <p>开房或输入 6 位房号。局数和倍率会带到房间里。</p>
+          <div class="friend-rounds" id="friend-rounds">
+            <button type="button" data-rounds="4">4 局</button>
+            <button type="button" data-rounds="8">8 局</button>
+            <button type="button" data-rounds="16">16 局</button>
+          </div>
+          <div class="friend-rounds" id="friend-multipliers">
+            <button type="button" data-multiplier="1">1倍</button>
+            <button type="button" data-multiplier="2">2倍</button>
+            <button type="button" data-multiplier="5">5倍</button>
+            <button type="button" data-multiplier="10">10倍</button>
+          </div>
+          <label>自定义倍数 <input id="friend-base" type="number" min="1" max="1000" step="1" value="1" /></label>
+          <label class="check"><input id="friend-fill" type="checkbox" checked /> 空位填电脑</label>
+          <div class="result-actions">
+            <button id="friend-create" class="btn btn-hot" type="button">创建房间</button>
+            <button id="friend-join" class="btn btn-mint" type="button">加入房间</button>
+            <button id="friend-practice" class="btn btn-cool" type="button">本机开房</button>
+            <button id="friend-back" class="btn btn-ghost" type="button">返回</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="room" class="cover room-cover" data-testid="room" hidden>
+        <div class="room-head">
+          <div>
+            <p class="eyebrow">准备房间</p>
+            <h2 id="room-code-label">单机练习</h2>
+          </div>
+          <button id="room-copy" class="btn btn-ghost btn-mini" type="button">复制房号</button>
+          <span id="link-badge" class="link" data-link="local">单机</span>
+        </div>
+        <p id="room-mode" class="score-note">单机练习</p>
+        <div class="seg room-diff" id="room-diff">
+          <button type="button" data-set-diff="easy">简单</button>
+          <button type="button" data-set-diff="normal" class="is-on">普通</button>
+          <button type="button" data-set-diff="hard">困难</button>
+        </div>
+        <div id="room-seats" class="room-seats"></div>
+        <section id="online" class="online room-online" data-testid="online-panel">
+          <p class="online-title">联机需要本机房间服。地址在设置里改。</p>
+          <div class="room-actions">
+            <button id="ready" class="btn btn-mint" type="button" data-testid="ready">准备</button>
+            <button id="fill" class="btn btn-cool" type="button" data-testid="fill-ai">空位填电脑</button>
+            <button id="room-start" class="btn btn-hot" type="button">开始游戏</button>
+            <button id="start-online" class="btn btn-hot" type="button" data-testid="start-online">开局</button>
+            <button id="room-leave" class="btn btn-ghost" type="button">离开房间</button>
+          </div>
+          <p id="room-info" data-testid="room-info"></p>
+        </section>
+      </section>
+    </div>
+
+    <p id="toast" class="float-toast" hidden></p>
+
+    <div id="profile-dialog" class="modal" hidden>
+      <div class="sheet" role="dialog" aria-labelledby="profile-title">
+        <h2 id="profile-title">我的名片</h2>
+        <label>昵称 <input id="player-name" data-testid="player-name" value="你" maxlength="8" /></label>
+        <div id="avatar-choices" class="faces"></div>
+        <button id="profile-close" class="btn btn-hot" type="button">好了</button>
+      </div>
+    </div>
+
+    <div id="rules-dialog" class="modal" data-testid="rules" hidden>
+      <div class="sheet" role="dialog" aria-labelledby="rules-title">
+        <h2 id="rules-title">规则说明</h2>
+        <div id="rules-tabs" class="tabs"></div>
+        <div id="rules-body"></div>
+        <button id="rules-close" class="btn btn-hot" type="button">知道了</button>
+      </div>
+    </div>
+
+    <div id="settings-dialog" class="modal" data-testid="settings" hidden>
+      <div class="sheet" role="dialog" aria-labelledby="settings-title">
+        <h2 id="settings-title">设置</h2>
+        <label class="check"><input id="sfx" type="checkbox" checked /> 出牌音效</label>
+        <label>音效音量 <input id="sfx-volume" type="range" min="0" max="100" value="70" /></label>
+        <label class="check"><input id="bgm" type="checkbox" /> 背景音乐</label>
+        <label>音乐音量 <input id="bgm-volume" type="range" min="0" max="100" value="40" /></label>
+        <label class="check"><input id="assist" type="checkbox" checked /> 超时后按提示出牌</label>
+        <fieldset class="seg">
+          <legend>动画速度</legend>
+          <label><input type="radio" name="anim" value="slow" />慢</label>
+          <label><input type="radio" name="anim" value="normal" checked />正常</label>
+          <label><input type="radio" name="anim" value="fast" />快</label>
+        </fieldset>
+        <label>房间服 <input id="endpoint" data-testid="endpoint" value="ws://127.0.0.1:2567" /></label>
+        <button id="settings-close" class="btn btn-hot" type="button">好了</button>
+      </div>
+    </div>
+
+    <div id="history-dialog" class="modal" data-testid="history" hidden>
+      <div class="sheet" role="dialog" aria-labelledby="history-title">
+        <h2 id="history-title">战绩</h2>
+        <p id="history-summary" class="score-note"></p>
+        <ul id="history-list" class="history"></ul>
+        <button id="history-close" class="btn btn-hot" type="button">关闭</button>
+      </div>
+    </div>
+
+    <div id="join-dialog" class="modal" hidden>
+      <div class="sheet" role="dialog" aria-labelledby="join-title">
+        <h2 id="join-title">加入房间</h2>
+        <p class="score-note">6 位房号，不含 0、O、1、I、L。</p>
+        <label>房间号 <input id="code" data-testid="room-code" maxlength="6" placeholder="例如 AB23CD" autocomplete="off" /></label>
+        <div class="result-actions">
+          <button id="join" class="btn btn-hot" type="button" data-testid="join-room">加入</button>
+          <button id="join-close" class="btn btn-ghost" type="button">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="confirm-dialog" class="modal" hidden>
+      <div class="sheet" role="dialog" aria-labelledby="confirm-title">
+        <h2 id="confirm-title">离开这局？</h2>
+        <p id="confirm-body"></p>
+        <div class="result-actions">
+          <button id="confirm-yes" class="btn btn-hot" type="button">确认离开</button>
+          <button id="confirm-no" class="btn btn-ghost" type="button">继续打</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="final-dialog" class="modal" data-testid="final" hidden>
+      <div class="sheet" role="dialog" aria-labelledby="final-title">
+        <p class="result-kicker">终局</p>
+        <h2 id="final-title">本场排名</h2>
+        <ul id="final-rows" class="standings"></ul>
+        <div class="result-actions">
+          <button id="final-again" class="btn btn-hot" type="button">再来一局</button>
+          <button id="final-home" class="btn btn-ghost" type="button">返回大厅</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="reconnect-dialog" class="modal" data-testid="reconnect" hidden>
+      <div class="sheet" role="dialog" aria-labelledby="reconnect-title">
+        <h2 id="reconnect-title">网络断开了</h2>
+        <p>房间服没有连上。可以重试，或者先回大厅打单机。</p>
+        <div class="result-actions">
+          <button id="retry-link" class="btn btn-hot" type="button">重新连接</button>
+          <button id="reconnect-solo" class="btn btn-mint" type="button">改为单机练习</button>
+          <button id="reconnect-home" class="btn btn-ghost" type="button">返回大厅</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="bank-dialog" class="modal niuma-modal" hidden>
+      <div class="sheet" role="dialog" aria-labelledby="bank-title">
+        <h2 id="bank-title">银行</h2>
+        <p>钱包 <b id="bank-gold">0</b> · 保险箱 <b id="bank-safe">0</b></p>
+        <label>金额 <input id="bank-amount" type="number" min="1" value="1000" /></label>
+        <div class="result-actions">
+          <button id="bank-in" class="btn btn-hot" type="button">存入</button>
+          <button id="bank-out" class="btn btn-mint" type="button">取出</button>
+          <button id="bank-close" class="btn btn-ghost" type="button">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mail-dialog" class="modal niuma-modal" hidden>
+      <div class="sheet" role="dialog" aria-labelledby="mail-title">
+        <h2 id="mail-title">邮件</h2>
+        <ul id="mail-list" class="mail-list"></ul>
+        <button id="mail-close" class="btn btn-hot" type="button">关闭</button>
+      </div>
+    </div>
+
+    <div id="shop-dialog" class="modal niuma-modal" hidden>
+      <div class="sheet" role="dialog" aria-labelledby="shop-title">
+        <h2 id="shop-title">商城</h2>
+        <ul id="shop-list" class="shop-list"></ul>
+        <button id="shop-close" class="btn btn-hot" type="button">关闭</button>
+      </div>
+    </div>
+
+    <div id="chat-dialog" class="modal niuma-modal" hidden>
+      <div class="sheet" role="dialog" aria-labelledby="chat-title">
+        <h2 id="chat-title">聊天</h2>
+        <div id="chat-phrases" class="chat-phrases"></div>
+        <button id="chat-close" class="btn btn-hot" type="button">关闭</button>
+      </div>
+    </div>
+
+  </body>
+</html>
