@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>打天九</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23c4843a'/%3E%3Crect x='4' y='2' width='8' height='12' rx='1.6' fill='%23fff6ea'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-CkaKEK3c.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BdPeNYhi.css">
+    <script type="module" crossorigin src="./assets/index-Ol6MraY6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CkXz1CE6.css">
   </head>
   <body>
     <div class="shell" id="app" data-screen="home" data-hall="lobby">
@@ -195,7 +195,7 @@
         </div>
         <div class="hall-marquee">
           <img src="./niuma/hall-horn.png" alt="" />
-          <p>欢迎来到经典打天九。三门比牌，八墩计分。暗垫只记张数。</p>
+          <p>欢迎来到棋牌大厅。打天九和推牌九各走各的牌桌。</p>
         </div>
         <div class="hall-body">
           <aside class="welcome-card">
@@ -205,10 +205,16 @@
             <p>欢迎您的光临</p>
             <small>点击右侧徽章进入场次</small>
           </aside>
-          <button id="hall-game" class="game-badge" type="button">
-            <span class="phoenix" aria-hidden="true"></span>
-            <strong>经典打天九</strong>
-          </button>
+          <div class="game-entries">
+            <button id="hall-game" class="game-badge" type="button">
+              <span class="phoenix" aria-hidden="true"></span>
+              <strong>打天九</strong>
+            </button>
+            <button id="hall-paigow" class="game-badge game-badge-paigow" type="button">
+              <span class="phoenix" aria-hidden="true"></span>
+              <strong>推牌九</strong>
+            </button>
+          </div>
         </div>
         <div class="hall-dock">
           <button id="hall-expand" class="dock-caret" type="button" aria-label="展开">⌃</button>
@@ -308,6 +314,35 @@
           <p id="room-info" data-testid="room-info"></p>
         </section>
       </section>
+    </div>
+
+    <section id="paigow" class="paigow" hidden>
+      <div class="paigow-top">
+        <button id="paigow-back" class="btn btn-ghost" type="button">返回大厅</button>
+        <p id="paigow-wall" class="paigow-wall">第 1/2 局 · 牌墙余 32 张</p>
+        <button id="paigow-counter" class="btn btn-ghost" type="button">记牌</button>
+      </div>
+      <p id="paigow-status" class="paigow-status">抢庄</p>
+      <div id="paigow-seats" class="paigow-seats"></div>
+      <div id="paigow-table" class="paigow-table"></div>
+      <div id="paigow-actions" class="paigow-actions"></div>
+      <p id="paigow-error" class="paigow-error" hidden></p>
+      <div id="paigow-counter-pop" class="paigow-counter" hidden></div>
+      <div id="paigow-ceremony" class="paigow-ceremony" hidden>
+        <p>洗牌码墙</p>
+        <div id="paigow-wall-tiles" class="paigow-wall-tiles"></div>
+      </div>
+    </section>
+    <div id="paigow-mode" class="modal" hidden>
+      <div class="sheet">
+        <h2>推牌九</h2>
+        <p class="score-note">大牌九四张分前后道，小牌九两张直比。</p>
+        <div class="result-actions">
+          <button id="paigow-big" class="btn btn-hot" type="button">大牌九（4张分前后道）</button>
+          <button id="paigow-small" class="btn btn-mint" type="button">小牌九（2张直比）</button>
+          <button id="paigow-mode-close" class="btn btn-ghost" type="button">返回</button>
+        </div>
+      </div>
     </div>
 
     <p id="toast" class="float-toast" hidden></p>
