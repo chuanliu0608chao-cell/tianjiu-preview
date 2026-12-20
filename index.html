@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>打天九</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23c4843a'/%3E%3Crect x='4' y='2' width='8' height='12' rx='1.6' fill='%23fff6ea'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-Ol6MraY6.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CkXz1CE6.css">
+    <script type="module" crossorigin src="./assets/index-BZWNtZWO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DegUp7m2.css">
   </head>
   <body>
     <div class="shell" id="app" data-screen="home" data-hall="lobby">
@@ -320,7 +320,12 @@
       <div class="paigow-top">
         <button id="paigow-back" class="btn btn-ghost" type="button">返回大厅</button>
         <p id="paigow-wall" class="paigow-wall">第 1/2 局 · 牌墙余 32 张</p>
-        <button id="paigow-counter" class="btn btn-ghost" type="button">记牌</button>
+        <div class="paigow-tools">
+          <button id="paigow-sfx" class="btn btn-ghost" type="button">音效开</button>
+          <button id="paigow-bgm" class="btn btn-ghost" type="button">音乐开</button>
+          <button id="paigow-skip" class="btn btn-ghost" type="button" hidden>快进结算</button>
+          <button id="paigow-counter" class="btn btn-ghost" type="button">记牌</button>
+        </div>
       </div>
       <p id="paigow-status" class="paigow-status">抢庄</p>
       <div id="paigow-seats" class="paigow-seats"></div>
@@ -331,6 +336,10 @@
       <div id="paigow-ceremony" class="paigow-ceremony" hidden>
         <p>洗牌码墙</p>
         <div id="paigow-wall-tiles" class="paigow-wall-tiles"></div>
+      </div>
+      <div id="paigow-fx" class="paigow-fx" hidden>
+        <p id="paigow-banner" class="paigow-banner" hidden></p>
+        <div id="paigow-coins" class="paigow-coins"></div>
       </div>
     </section>
     <div id="paigow-mode" class="modal" hidden>
